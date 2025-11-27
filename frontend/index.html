@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Service Frontend</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f4ff, #ffffff);
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    table {
+      background: white !important;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    table tbody tr:hover {
+      background: #eef5ff;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body class="p-4">
+  <div class="container">
+    <h1 class="mb-4 text-center">User Service</h1>
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Add User</h5>
+
+        <form id="userForm" class="row g-3">
+          <div class="col-md-4">
+            <input id="name" class="form-control" placeholder="Name" required />
+          </div>
+
+          <div class="col-md-4">
+            <input id="email" type="email" class="form-control" placeholder="Email" required />
+          </div>
+
+          <div class="col-md-3">
+            <select id="role" class="form-select" required>
+              <option value="">Choose role</option>
+              <option value="customer">Customer</option>
+              <option value="seller">Seller</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <div class="col-md-1">
+            <button type="submit" class="btn btn-primary w-100">Add</button>
+          </div>
+        </form>
+
+        <div id="formMsg" class="mt-2"></div>
+      </div>
+    </div>
+
+    <h3 class="mb-3">User List</h3>
+
+    <table class="table table-striped" id="usersTable">
+      <thead class="table-primary">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
